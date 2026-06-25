@@ -1,0 +1,8 @@
+# Clés TSIG — ne jamais publier !
+dhcp-key.conf
+*.key
+*.private
+
+# Fichiers système
+*.jnl
+*.leases

@@ -1,0 +1,16 @@
+include "/etc/bind/dhcp-key.conf";
+
+# Zone directe : résolution nom → IP 
+zone "corp.local" { 
+    type master;  
+    file "/etc/bind/zones/db.corp.local"; 
+    allow-update { key dhcp-key; };   
+    #Pas de mise à jour dynamique (pour l'instant)-> Seule la clé TSIG peut mettre à jour
+}; 
+ 
+# Zone inverse : résolution IP → nom 
+zone "10.168.192.in-addr.arpa" { 
+    type master; 
+    file "/etc/bind/zones/db.192.168.10"; 
+    allow-update { key dhcp-key; }; 
+}; 

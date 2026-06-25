@@ -1,0 +1,26 @@
+$ORIGIN .
+$TTL 86400	; 1 day
+corp.local		IN SOA	ns1.corp.local. admin.corp.local. (
+				2024010115 ; serial
+				3600       ; refresh (1 hour)
+				1800       ; retry (30 minutes)
+				604800     ; expire (1 week)
+				86400      ; minimum (1 day)
+				)
+			NS	ns1.corp.local.
+			MX	10 mail.corp.local.
+$ORIGIN corp.local.
+$TTL 3600	; 1 hour
+clientu-VirtualBox	A	192.168.10.103
+			TXT	"00233f454d955c16f25318473f92ff2892"
+DESKTOP-RD1UT6L		A	192.168.10.101
+			TXT	"31120b4bf7c27406f84e8b630cbdd2b1e6"
+$TTL 86400	; 1 day
+ftp			A	192.168.10.12
+intranet		CNAME	web
+mail			A	192.168.10.11
+nas			A	192.168.10.20
+ns1			A	192.168.10.1
+serveur			A	192.168.10.1
+web			A	192.168.10.10
+www			CNAME	web

@@ -1,0 +1,29 @@
+options {
+	directory "/var/cache/bind";
+  
+        
+        # Forwarders
+	forwarders {
+		8.8.8.8;
+		1.1.1.1;
+	};
+	forward only;
+
+	#Ecouter uniquement sur les interfaces internes
+	listen-on { 127.0.0.1; 192.168.10.1; };
+
+	#Autoriser les requete et la récurtion depuis le réseau interne uniquement
+	allow-query	{ localhost; 192.168.10.0/24; };
+	allow-recursion { localhost; 192.168.10.0/24; };
+
+	dnssec-validation auto;
+
+# Désactiver le transfert de zone non autorisé
+	allow-transfer { none; };
+	
+# Masquer la version de BIND (sécurité)
+	version "DNS Serveur Corp";
+
+# Limiter la récursion aux réseaux internes uniquement
+	recursion yes;
+};
